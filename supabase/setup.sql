@@ -21,7 +21,7 @@ create table public.posada_items (
 insert into public.posada_items values
   ('botiquin', 1), ('ventiladores', 4), ('extensiones', 5),
   ('bolsas', 5), ('jergas', 3), ('escobas', 3),
-  ('soga', 2), ('pinata', 2), ('velas', 2),
+  ('soga', 2), ('pinata', 2), ('velas', 4),
   ('ponche', 2), ('agua', 2), ('dulces', 6), ('frutas', 6),
   ('botanas', 3), ('postres', 3), ('plumones', 1), ('tijeras', 2);
 
