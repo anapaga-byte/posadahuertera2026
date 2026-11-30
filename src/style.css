@@ -98,6 +98,7 @@ progress::-moz-progress-bar { background: #47774a; border-radius: 10px; }
 .records { padding: 0; list-style: none; overflow: hidden; }
 .records li { padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; overflow-wrap: anywhere; }
 .records li + li { border-top: 1px solid var(--line); }
+.list-shortcuts { margin-top: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 9px; }
 .site-footer { margin-top: 40px; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); }
 .site-footer .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 68px; gap: 10px; }

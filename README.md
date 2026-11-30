@@ -40,7 +40,7 @@ Lista compartida de aportaciones para el sábado 5 de diciembre de 2026, de 15:3
 ## 4. Comprobar el enlace antes de compartirlo
 
 1. Abre el enlace de producción en una ventana normal y otra de incógnito. En ambas deben aparecer los 17 artículos sin pedir que inicies sesión.
-2. Preferentemente en un proyecto Supabase de prueba, elige **Ventiladores** en la primera ventana, escribe tu nombre, selecciona dos y confirma. En la otra ventana deben quedar dos pendientes y aparecer tu nombre en **Participantes**.
+2. Preferentemente en un proyecto Supabase de prueba, elige **Ventiladores** en la primera ventana, escribe tu nombre, selecciona dos y confirma. En la otra ventana deben quedar dos pendientes y aparecer tu nombre en **Quién lleva qué**. Después de confirmar, la primera ventana abre **Mis aportaciones**.
 3. En la primera ventana, recarga la página y abre **Mis aportaciones**. Comprueba que puedes editar la cantidad, copiar tu lista y abrir el enlace de WhatsApp. Cancela la aportación de prueba al terminar.
 4. En el pie de página, abre **Organización** e inicia sesión con la cuenta que creaste. Desde allí puedes corregir cantidades, actualizar el nombre de una persona en todas sus aportaciones o cancelar una aportación escribiendo cantidad 0.
 5. Comparte por WhatsApp el enlace de producción de Vercel cuando hayas comprobado que la lista está vacía y lista para recibir aportaciones reales.

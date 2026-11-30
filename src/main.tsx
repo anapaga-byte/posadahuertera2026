@@ -17,7 +17,7 @@ const event = {
 const views = [
   { id: 'lista', label: 'Qué hace falta', icon: Gift },
   { id: 'mis-aportaciones', label: 'Mis aportaciones', icon: ListChecks },
-  { id: 'participantes', label: 'Participantes', icon: Users },
+  { id: 'participantes', label: 'Quién lleva qué', icon: Users },
 ]
 const collator = new Intl.Collator('es-MX')
 const itemById = new Map(items.map(item => [item.id, item]))
@@ -163,6 +163,7 @@ function App() {
       if (error) throw error
       await refresh()
       setEditor(null)
+      if (amount > 0 && view === 'lista') navigate('mis-aportaciones')
       setNotice(amount > 0 ? 'Tu aportación quedó guardada.' : 'Cancelaste tu aportación.')
     } catch (cause) {
       setError(errorText(cause))
@@ -240,6 +241,10 @@ function App() {
           {identityError && <p className="status" role="alert">{identityError} <button type="button" onClick={() => { void identifyDevice() }}>Reintentar</button></p>}
           {notice && <p className="status success" role="status"><Check size={17} />{notice}</p>}
           {view === 'lista' && <>
+            <div className="actions list-shortcuts">
+              <a className="button secondary" href="#participantes" onClick={e => { e.preventDefault(); navigate('participantes') }}><Users size={17} />Ver quién lleva qué</a>
+              <a className="button secondary" href="#mis-aportaciones" onClick={e => { e.preventDefault(); navigate('mis-aportaciones') }}><ListChecks size={17} />Ver mi lista</a>
+            </div>
             <div className="filters" aria-label="Filtrar por categoría">
               <button type="button" aria-pressed={category === -1} onClick={() => setCategory(-1)}>Todas</button>
               {categories.map((entry, index) => <button type="button" key={entry.name} aria-pressed={category === index} onClick={() => setCategory(index)}><entry.icon size={15} />{entry.name}</button>)}
@@ -277,7 +282,7 @@ function App() {
             <ul className="records">
               {mine.map(row => <li key={row.item_id}><strong>{describe(itemById.get(row.item_id)!, row.amount)}</strong><button type="button" className="button secondary" onClick={() => openEditor(itemById.get(row.item_id)!)}>Editar</button></li>)}
             </ul>
-            <div className="actions"><button type="button" className="button secondary" onClick={copyPersonal}><Copy size={17} />Copiar mi lista</button><a className="button primary" href={'https://wa.me/?text=' + encodeURIComponent(personalText)} target="_blank" rel="noreferrer">Compartir por WhatsApp <ArrowUpRight size={17} /></a></div>
+            <div className="actions"><a className="button secondary" href="#lista" onClick={e => { e.preventDefault(); navigate('lista') }}><Plus size={17} />Apartar otro artículo</a><button type="button" className="button secondary" onClick={copyPersonal}><Copy size={17} />Copiar mi lista</button><a className="button primary" href={'https://wa.me/?text=' + encodeURIComponent(personalText)} target="_blank" rel="noreferrer">Compartir por WhatsApp <ArrowUpRight size={17} /></a></div>
           </> : <div className="empty"><ListChecks size={28} /><p>{ready ? 'Todavía no tienes aportaciones.' : 'Cargando tus aportaciones…'}</p><button className="button secondary" type="button" onClick={() => navigate('lista')}>Ver qué hace falta</button></div>)}
           {view === 'participantes' && (groups.size ? <ul className="records compact">
             {[...groups.entries()].sort(([, a], [, b]) => collator.compare(a.name, b.name)).map(([id, group]) => <li key={id}>
