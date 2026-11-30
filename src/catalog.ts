@@ -17,7 +17,7 @@ export const items = [
   { id: 'escobas', category: 1, name: 'Escobas', units: ['escoba', 'escobas'] },
   { id: 'soga', category: 2, name: 'Soga para piñata', units: ['soga para piñata', 'sogas para piñata'] },
   { id: 'pinata', category: 2, name: 'Piñata navideña', units: ['piñata', 'piñatas'] },
-  { id: 'velas', category: 2, name: 'Velitas para pedir posada', units: ['paquete de velitas', 'paquetes de velitas'], label: 'paquetes' },
+  { id: 'velas', category: 2, name: 'Velas para pedir posada', units: ['caja de velas', 'cajas de velas'], label: 'cajas' },
   { id: 'ponche', category: 3, name: 'Ponche', units: ['aportación de ponche', 'aportaciones de ponche'] },
   { id: 'agua', category: 3, name: 'Garrafones de agua', units: ['garrafón de agua', 'garrafones de agua'] },
   { id: 'dulces', category: 3, name: 'Dulces', units: ['bolsa de dulces', 'bolsas de dulces'], label: 'bolsas' },
@@ -35,5 +35,5 @@ export function describe(item: Item, amount: number) {
 }
 
 export const previewCapacity = Object.fromEntries(items.map((item, index) => [
-  item.id, [1, 4, 5, 5, 3, 3, 2, 2, 4, 2, 2, 6, 6, 3, 3, 1, 2][index],
+  item.id, [1, 4, 5, 5, 3, 3, 2, 2, 2, 2, 2, 6, 6, 3, 3, 1, 2][index],
 ]))
